@@ -14,6 +14,12 @@ const genAI = new GoogleGenerativeAI(
   process.env.GEMINI_API_KEY
 );
 
+app.get("/", (req, res) => {
+  res.json({
+    status: "MindHarbor API Running",
+  });
+});
+
 app.post("/therapy", async (req, res) => {
   try {
     const { message } = req.body;
